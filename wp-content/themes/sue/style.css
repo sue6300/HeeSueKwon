@@ -555,8 +555,8 @@ section::after {content: ""; display: table; clear: both;}
     align-items: flex-start;
 }
 
-/* 한쪽 언어가 비어 있는 페이지: 남은 쪽이 한 줄을 다 씀 */
-.title > .is-solo, .text > .is-solo {width: 100%;}
+/* 한쪽 언어 칸이 비어 있는 페이지: 빈 칸만 감춰 남은 쪽이 원래 자리(왼쪽 반)에 그대로 */
+.title > .is-blank, .text > .is-blank {display: none;}
 
 /* EN: 영문만, 왼쪽 끝 정렬 */
 html.lang-en .kor_title, html.lang-en .kor_text, html.lang-en .leftcol {display: none;}

@@ -20,7 +20,7 @@
     var lang = readLang();
     applyLang(lang);
 
-    // If one language column is empty, let the other one use the full width.
+    // If one language column is empty, hide only that column so the other keeps its place.
     function flat(el) {
         return (el.textContent || '').replace(/\s+/g, '');
     }
@@ -33,8 +33,8 @@
             if (el.classList.contains('eng_title') || el.classList.contains('eng_text')) eng = el;
         }
         if (!kor || !eng) continue;
-        if (!flat(kor) && flat(eng)) eng.classList.add('is-solo');
-        if (!flat(eng) && flat(kor)) kor.classList.add('is-solo');
+        if (!flat(kor) && flat(eng)) kor.classList.add('is-blank');
+        if (!flat(eng) && flat(kor)) eng.classList.add('is-blank');
     }
 
     // Build the switcher
@@ -81,11 +81,11 @@
         try { localStorage.setItem(KEY, lang); } catch (err) {}
     });
 
+    // Standalone theater pages have no site navigation and no bilingual layout;
+    // there the switch would sit on top of a full-screen video and change nothing.
     var nav = document.getElementById('navbar-container') || document.getElementById('navbar-container-page');
     if (nav && nav.parentNode) {
         nav.parentNode.insertBefore(wrap, nav.nextSibling);
-    } else {
-        document.body.insertBefore(wrap, document.body.firstChild);
     }
 })();
 
