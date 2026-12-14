@@ -1,3 +1,94 @@
+/* ===== Language switch (ALL | EN | KR) - preview mirror only ===== */
+(function () {
+    var KEY = 'hk-lang';
+    var root = document.documentElement;
+
+    function readLang() {
+        try {
+            var v = localStorage.getItem(KEY);
+            if (v === 'en' || v === 'kr') return v;
+        } catch (e) {}
+        return 'all';
+    }
+
+    function applyLang(lang) {
+        root.classList.remove('lang-en', 'lang-kr');
+        if (lang === 'en') root.classList.add('lang-en');
+        else if (lang === 'kr') root.classList.add('lang-kr');
+    }
+
+    var lang = readLang();
+    applyLang(lang);
+
+    // If one language column is empty, let the other one use the full width.
+    function flat(el) {
+        return (el.textContent || '').replace(/\s+/g, '');
+    }
+    var boxes = document.querySelectorAll('.title, .text');
+    for (var b = 0; b < boxes.length; b++) {
+        var kor = null, eng = null, kids = boxes[b].children;
+        for (var c = 0; c < kids.length; c++) {
+            var el = kids[c];
+            if (el.classList.contains('kor_title') || el.classList.contains('kor_text')) kor = el;
+            if (el.classList.contains('eng_title') || el.classList.contains('eng_text')) eng = el;
+        }
+        if (!kor || !eng) continue;
+        if (!flat(kor) && flat(eng)) eng.classList.add('is-solo');
+        if (!flat(eng) && flat(kor)) kor.classList.add('is-solo');
+    }
+
+    // Build the switcher
+    var wrap = document.createElement('div');
+    wrap.id = 'lang-switch';
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', 'Language');
+
+    var langs = [['all', 'ALL'], ['en', 'EN'], ['kr', 'KR']];
+    var btns = {};
+    for (var i = 0; i < langs.length; i++) {
+        if (i) {
+            var sep = document.createElement('span');
+            sep.className = 'lang-sep';
+            sep.textContent = '|';
+            wrap.appendChild(sep);
+        }
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lang-btn';
+        btn.setAttribute('data-lang', langs[i][0]);
+        btn.textContent = langs[i][1];
+        wrap.appendChild(btn);
+        btns[langs[i][0]] = btn;
+    }
+
+    function sync() {
+        for (var k in btns) {
+            if (!btns.hasOwnProperty(k)) continue;
+            var on = (k === lang);
+            btns[k].classList.toggle('is-active', on);
+            btns[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+    }
+    sync();
+
+    wrap.addEventListener('click', function (e) {
+        var t = e.target;
+        while (t && t !== wrap && !(t.getAttribute && t.getAttribute('data-lang'))) t = t.parentNode;
+        if (!t || t === wrap) return;
+        lang = t.getAttribute('data-lang');
+        applyLang(lang);
+        sync();
+        try { localStorage.setItem(KEY, lang); } catch (err) {}
+    });
+
+    var nav = document.getElementById('navbar-container') || document.getElementById('navbar-container-page');
+    if (nav && nav.parentNode) {
+        nav.parentNode.insertBefore(wrap, nav.nextSibling);
+    } else {
+        document.body.insertBefore(wrap, document.body.firstChild);
+    }
+})();
+
     var fontType = ["as", "kom-200", "kom-400", "kom-800", "kom-1000", "kom-200"];
         
      // Shuffle function to randomize fontType array

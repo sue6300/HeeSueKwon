@@ -534,3 +534,84 @@ section::after {content: ""; display: table; clear: both;}
     .worklist-grid {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 0.7rem;}
     .password-box {font-size: 2.2rem;}
 }
+
+/* ===================== 2026.12 언어 전환 (ALL | EN | KR) ===================== */
+/* 기본(ALL): 영문 왼쪽 / 한글 오른쪽 — 모바일에서는 영문 위 / 한글 아래 */
+.title, .text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+.title::after, .text::after {content: none;}
+.title > *, .text > *, .note-critic > * {order: 3;}
+.title > .eng_title, .text > .eng_text, .note-critic > .rightcol {order: 1;}
+.title > .kor_title, .text > .kor_text, .note-critic > .leftcol {order: 2;}
+
+/* 비평·노트: 한 언어로만 쓴 글은 지금처럼 가운데 */
+.note-critic {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* 한쪽 언어가 비어 있는 페이지: 남은 쪽이 한 줄을 다 씀 */
+.title > .is-solo, .text > .is-solo {width: 100%;}
+
+/* EN: 영문만, 왼쪽 끝 정렬 */
+html.lang-en .kor_title, html.lang-en .kor_text, html.lang-en .leftcol {display: none;}
+html.lang-en .eng_title,
+html.lang-en .eng_text,
+html.lang-en .rightcol {
+    width: 100%; margin: 0; text-align: left; float: none;
+}
+
+/* KR: 한글만, 왼쪽 끝 정렬 */
+html.lang-kr .eng_title, html.lang-kr .eng_text, html.lang-kr .rightcol {display: none;}
+html.lang-kr .kor_title,
+html.lang-kr .kor_text,
+html.lang-kr .leftcol {
+    width: 100%; margin: 0; text-align: left; float: none;
+}
+
+/* 스위치: ALL | EN | KR — 본문과 같은 폰트(as) */
+#lang-switch {
+    position: fixed;
+    top: 56px;
+    right: 25px;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    color: #000;
+}
+#lang-switch .lang-btn {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+#lang-switch .lang-btn:hover {opacity: 1;}
+#lang-switch .lang-btn.is-active {opacity: 1; color: #0000ff; text-decoration: underline; text-underline-offset: 0.3em;}
+#lang-switch .lang-sep {opacity: 0.4;}
+#lang-switch .lang-sep.is-active {opacity: 1;}
+
+@media screen and (max-width: 600px) {
+    /* 모바일: 메뉴 아래에 한 줄로, 메뉴를 가리지 않게 */
+    #lang-switch {
+        position: static;
+        top: auto;
+        right: auto;
+        justify-content: flex-end;
+        padding: 0.8rem 1rem 0 0;
+        font-size: 2rem;
+    }
+}
