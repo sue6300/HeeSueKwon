@@ -150,6 +150,7 @@ html[data-lang="all"] .sec-link .ko::before { content: " · "; color: var(--dim)
 }
 .now-list li:last-child { border-bottom: 1px solid var(--line-soft); }
 .now-date { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
+html[data-lang="all"] .now-date { white-space: normal; line-height: 1.5; letter-spacing: .1em; }
 .now-list p { margin: 0; font-size: 17.5px; line-height: 1.62; color: var(--ink); }
 .now-list a { border-bottom: 1px solid var(--line); transition: border-color .2s; }
 .now-list a:hover { border-color: var(--ink); }
