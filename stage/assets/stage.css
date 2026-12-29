@@ -35,15 +35,48 @@
     #menu-8 .dropdown-content { text-align: left; }
 }
 
-/* --- language switch on the dark first screen of the home page ----------- */
-body.home #lang-switch {
+/* --- language switch & ticker on the dark first screen of the home page ---
+       while the opening film is playing the switch is white;
+       once the film has faded (body.stage-video-off) the original black returns */
+body.home #lang-switch { color: #fff; }
+body.home #lang-switch .lang-btn.is-active { color: #fff; }
+body.home #lang-switch .lang-sep { opacity: .55; }
+body.home.stage-video-off #lang-switch { color: #000; }
+body.home.stage-video-off #lang-switch .lang-btn.is-active { color: #0000ff; }
+body.home.stage-video-off #lang-switch .lang-sep { opacity: .4; }
+
+#stage-ticker {
+    position: fixed;
+    top: 3.1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100000;
+    width: max-content;
+    max-width: 82vw;
+    text-align: center;
     color: #fff;
     mix-blend-mode: difference;
+    font-size: 1rem;
+    line-height: 1.55;
+    letter-spacing: .03em;
+    pointer-events: none;
+    transition: opacity 2.2s ease;
 }
-body.home #lang-switch .lang-btn.is-active {
-    color: #fff;
+#stage-ticker.is-gone { opacity: 0; }
+#stage-ticker p { margin: 0; padding: 0; }
+#stage-ticker .stc-head {
+    font-size: 1em;
+    letter-spacing: .34em;
+    text-indent: .34em;
+    text-transform: uppercase;
 }
-body.home #lang-switch .lang-sep { opacity: .5; }
+#stage-ticker .stc-line { font-size: .86em; margin-top: .5em; }
+#stage-ticker .stc-links a { pointer-events: auto; }
+#stage-ticker .stc-links a:hover { text-decoration: underline; text-underline-offset: .2em; }
+#stage-ticker .stc-dot { margin: 0 1em; opacity: .6; }
+@media screen and (max-width: 600px) {
+    #stage-ticker { display: none; }
+}
 
 /* --- bilingual labels (sub-heads of new pages) ---------------------------- */
 html.lang-en .lang-ko { display: none; }
@@ -126,7 +159,6 @@ html.lang-kr .lang-en { display: none; }
     padding: 1.05em .15em 1.15em .15em;
     font-size: 1.02em;
 }
-.slf-sep { opacity: .4; }
 
 @media screen and (max-width: 600px) {
     .stage-live { padding: 2.2rem .8rem 2.6rem .8rem; }
@@ -138,7 +170,6 @@ html.lang-kr .lang-en { display: none; }
     .sli-title { display: block; font-size: 1.12em; }
     .sli-meta { font-size: .8em; }
     .stage-live-foot { flex-direction: column; gap: .55em; }
-    .slf-sep { display: none; }
 }
 
 /* ==========================================================================
