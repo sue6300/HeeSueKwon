@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>mobile home after fade</title>
+<style>body{margin:0;background:#888;display:flex;gap:8px}iframe{width:390px;height:830px;border:0;background:#fff;flex:0 0 auto}</style></head>
+<body>
+<iframe id="f1" src="index.html?m=3"></iframe>
+<iframe id="f2" src="upcoming/liquid-moon/index.html?m=1"></iframe>
+<iframe id="f3" src="upcoming/chagyung-naegyeong/index.html?m=1"></iframe>
+<iframe id="f4" src="exhibition/index.html?m=1"></iframe>
+<script>
+var f=document.getElementById('f1');
+f.addEventListener('load',function(){setTimeout(function(){var d=f.contentDocument;var v=d.querySelector('.video-background');if(v)v.style.display='none';if(d.body)d.body.classList.add('stage-video-off');var t=d.getElementById('stage-ticker');if(t)t.parentNode.removeChild(t);},1200);});
+</script>
+</body></html>
