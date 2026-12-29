@@ -13,21 +13,22 @@
     letter-spacing: .08em;
     margin-left: .32em;
     vertical-align: .42em;
-    opacity: .62;
+    opacity: .75;
     white-space: nowrap;
 }
 
 /* dropdown menus: the year sits in the same item, quiet */
-.dropdown-content .work-year { opacity: .55; }
+.dropdown-content .work-year { opacity: .6; }
 
-/* list captions, gallery captions, publication list (smaller type) */
-.list-caption .work-year { font-size: .78em; vertical-align: .18em; margin-left: .3em; }
-#img-box .imagecell p .work-year { font-size: .8em; vertical-align: .18em; margin-left: .3em; }
-.worklist .titles .work-year { font-size: .46em; vertical-align: .55em; letter-spacing: .1em; }
+/* list captions, gallery captions, publication list (smaller type, clearly legible) */
+.list-caption .work-year { font-size: .78em; vertical-align: .18em; margin-left: .3em; opacity: .85; }
+#img-box .imagecell p .work-year { font-size: .8em; vertical-align: .18em; margin-left: .3em; opacity: .85; }
+.worklist .titles .work-year { font-size: .46em; vertical-align: .55em; letter-spacing: .1em; opacity: .8; }
 .worklist .titles a:hover { border-bottom: 0.15rem solid #000; }
 
 /* work page header: "Films: / Membrane 2022" */
-.headertext .work-year { font-size: .5em; vertical-align: .5em; letter-spacing: .1em; margin-left: .35em; }
+.headertext .work-year { font-size: .5em; vertical-align: .5em; letter-spacing: .1em; margin-left: .35em; opacity: .8; }
+
 
 /* --- the new Upcoming menu item ------------------------------------------ */
 @media screen and (max-width: 600px) {
