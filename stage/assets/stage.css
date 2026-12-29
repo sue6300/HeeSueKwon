@@ -5,14 +5,17 @@
    ========================================================================== */
 
 /* --- the production year beside a work title ----------------------------- */
+/* Same size, line-height and baseline as the title — the year reads as part of
+   the title line; only spacing and a slight opacity separate the two. */
 .work-year {
-    font-family: "as", serif;
+    font-family: inherit;
     font-style: normal;
-    font-weight: 400;
-    font-size: .58em;
-    letter-spacing: .08em;
-    margin-left: .32em;
-    vertical-align: .42em;
+    font-weight: inherit;
+    font-size: 1em;
+    line-height: inherit;
+    letter-spacing: .04em;
+    margin-left: .1em;
+    vertical-align: baseline;
     opacity: .75;
     white-space: nowrap;
 }
@@ -20,14 +23,14 @@
 /* dropdown menus: the year sits in the same item, quiet */
 .dropdown-content .work-year { opacity: .6; }
 
-/* list captions, gallery captions, publication list (smaller type, clearly legible) */
-.list-caption .work-year { font-size: .78em; vertical-align: .18em; margin-left: .3em; opacity: .85; }
-#img-box .imagecell p .work-year { font-size: .8em; vertical-align: .18em; margin-left: .3em; opacity: .85; }
-.worklist .titles .work-year { font-size: .46em; vertical-align: .55em; letter-spacing: .1em; opacity: .8; }
+/* list captions, gallery captions, publication list, work page header */
+.list-caption .work-year,
+#img-box .imagecell p .work-year { opacity: .85; }
+.worklist .titles .work-year { opacity: .8; }
 .worklist .titles a:hover { border-bottom: 0.15rem solid #000; }
 
 /* work page header: "Films: / Membrane 2022" */
-.headertext .work-year { font-size: .5em; vertical-align: .5em; letter-spacing: .1em; margin-left: .35em; opacity: .8; }
+.headertext .work-year { opacity: .8; }
 
 
 /* --- the new Upcoming menu item ------------------------------------------ */
